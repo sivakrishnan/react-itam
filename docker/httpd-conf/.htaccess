@@ -1,0 +1,16 @@
+#RewriteEngine on
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteBase /ui/
+#Options +FollowSymLinks 
+
+# not rewrite css, js and images
+#RewriteCond %{REQUEST_URI} !\.(?:css|js|map|jpe?g|gif|png)$ [NC]
+#RewriteRule ^(.*)$ /index.html?path=$1 [NC,L,QSA]
+#RewriteRule /^ui/(.*) /$1
+
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteRule ^(.*)$ index.html [L,QSA] 
+
+Options -Indexes
+ErrorDocument 404 /index.html
