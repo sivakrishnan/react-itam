@@ -1,0 +1,379 @@
+// variable css
+* {
+	@media screen and(min-width:rem(700px)) {
+		--rsp-xl: 72px;
+		--rsp-l: 48px;
+		--rsp-m: 24px;
+		--rsp-s: 12px;
+	}
+	@media screen and(max-width:rem(700px)) {
+		--rsp-xl: 48px;
+		--rsp-l: 24px;
+		--rsp-m: 12px;
+		--rsp-s: 6px;
+	}
+}
+// hidden text
+.u-hidden {
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+// reset css
+strong {
+	font-weight: normal;
+}
+figure {
+	margin: 0;
+}
+:focus {
+	outline: none;
+}
+* {
+	line-height: normal;
+}
+// general style
+html {
+	font-size: inherit;
+	overflow-x: hidden;
+}
+body {
+	font-family: "RobotoSlab-Regular";
+	color: $grey;
+	margin: 0;
+}
+small {
+	font-family: "RobotoSlab-Light";
+	color: $grey;
+	font-size: rem(15px);
+}
+strong {
+	font-family: "RobotoSlab-Bold";
+}
+em {
+	font-style: italic;
+}
+// layout
+.main-wrapper {
+	margin: 0 auto;
+	max-width: rem(1070px);
+	background-color: $white;
+	@media screen and (max-width: rem(1120px)) {
+		padding: $sp-m;
+	}
+	@media screen and (min-width: rem(1120px)) {
+		padding: $sp-l;
+	margin-top: calc(#{rem(375px)} - 50px);
+	z-index: 1;
+	}
+}
+.sub-wrapper {
+	margin: $sp-l 0 $sp-xl 0;
+}
+// title
+//  common all title
+@for $index from 1 through 6 {
+	h#{$index} {
+		color: $blue;
+		margin-top: 0;
+		font-weight: normal;
+		padding: 0;
+	}
+}
+// title font-family
+h1,
+h2,
+h3 {
+	font-family: "Antonio-Bold";
+}
+
+h4 {
+	font-family: "Antonio-Regular";
+}
+h5 {
+	font-family: "RobotoSlab-Regular";
+}
+//   title specific style
+h1 {
+	font-size: rem(48px);
+	letter-spacing: rem(-0.75px);
+	line-height: 1.125;
+	margin-bottom: $sp-s;
+}
+h2 {
+	font-size: rem(32px);
+	letter-spacing: rem(-0.75px);
+	line-height: 1.47;
+	margin-bottom: $sp-m;
+}
+h3 {
+	font-size: rem(24px);
+	letter-spacing: rem(-0.56px);
+	line-height: 1.41;
+	margin-bottom: $sp-s;
+}
+h4 {
+	font-size: rem(20px);
+	line-height: 1.25;
+	margin-bottom: $sp-s;
+}
+h5 {
+	font-size: rem(18px);
+	line-height: 1.25;
+	margin-bottom: $sp-s;
+}
+h6 {
+	font-size: rem(16px);
+	line-height: 1.2;
+	margin-bottom: $sp-xs;
+}
+// mobile
+@media screen and (max-width: rem(700px)) {
+	h1 {
+		font-size: rem(38px);
+		line-height: 1.26;
+		letter-spacing: rem(-0.89px);
+	}
+	h2 {
+		font-size: rem(28px);
+		line-height: 1.42;
+		letter-spacing: rem(-0.66px);
+	}
+	h3 {
+		font-size: rem(22px);
+		line-height: 1.45;
+		letter-spacing: rem(-0.52px);
+	}
+	h4 {
+		font-size: rem(20px);
+	}
+	h5 {
+		font-size: rem(18px);
+	}
+}
+a {
+	color: $blueLink;
+	text-decoration: none;
+	&:hover,
+	&:focus {
+		text-decoration: underline;
+	}
+}
+* {
+	box-sizing: border-box;
+	overflow-wrap: break-word;
+}
+picture,
+picture img {
+	max-width: 100%;
+	height: 100%;
+	width: 100%;
+}
+// picture img {
+// 	object-fit: cover;
+// }
+img {
+	display: block;
+}
+// list
+ul,
+ol {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	font-family: "RobotoSlab-Regular";
+	li {
+		line-height: 1.31;
+	}
+}
+dl,
+dt,
+dd {
+	margin: 0;
+	padding: 0;
+}
+// button
+button,
+a.style-button {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	display: inline-block;
+	// button no style
+	&.no-style {
+		font-family: "RobotoSlab-Regular", sans-serif;
+		text-align: left;
+		color: $blue;
+		padding: $sp-xs $sp-s;
+		border-radius: 5px;
+	}
+	&.primary {
+		background-color: $white;
+		color: $blue;
+		border: 1px solid $blueLight;
+		transition: border-color 0.15s;
+		&:hover {
+			border-color: $red;
+		}
+	}
+	&.secondary {
+		color: $blue;
+		transition: color 0.15s;
+		&:hover {
+			color: $red;
+		}
+	}
+	// button primary
+	&.primary,
+	&.secondary {
+		font-family: "Antonio-Regular";
+		letter-spacing: rem(0.5px);
+		font-size: rem(16px);
+		font-weight: normal;
+		line-height: 1;
+		padding: 13px rem(25px);
+		transition: border-color 0.15s;
+		position: relative;
+		&:hover,
+		&:focus {
+			outline: none;
+		}
+		span {
+			display: flex;
+			align-items: center;
+			position: relative;
+			line-height: 1;
+			transition: transform 0.2s;
+			&:before,
+			&:after {
+				content: "";
+				background: url(../public/icon/arrow.svg) center center/contain no-repeat;
+				display: block;
+				width: 42px;
+				height: 22px;
+				transition: opacity 0.1s;
+			}
+			&:before {
+				transform: translateX(-100%) translateX(-25px);
+				position: absolute;
+				opacity: 0;
+			}
+			&:after {
+				margin-left: rem(20px);
+				opacity: 1;
+			}
+		}
+		&:hover span,
+		&:focus span {
+			transform: translateX(calc(25px + 42px));
+			&:before {
+				opacity: 1;
+			}
+			&:after {
+				opacity: 0;
+			}
+		}
+	}
+}
+button:focus {
+	outline: 0;
+}
+// for cms
+
+main {
+	blockquote {
+		background-color: $blueExtraLight;
+		padding: $sp-l $sp-m;
+		margin: $sp-l 0 $sp-xl 0;
+		p  {margin: 0;
+			color: $blue;
+			font-size: rem(18px);
+			 p {margin-top: $sp-s;}
+		}
+	}
+	// banner
+	.banner {
+		max-width: 100%;
+		width: 100%;
+		height: rem(385px);
+		max-height: rem(385px);
+		@media screen and (min-width: rem(1120px)) {
+			position: absolute;
+			object-position: 50% calc(50% + 50px);
+			}
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+	// list common style
+	ul,
+	ol {
+		margin: $sp-l 0 $sp-xl 0;
+		li {
+			display: flex;
+			font-size: rem(16px);
+			color: $grey;
+			line-height: 1.5;
+			font-family: "RobotoSlab-Regular";
+			+ li {
+				margin-top: $sp-s;
+			}
+		}
+	}
+	// ordered list
+	ol {
+		counter-reset: ordered-list;
+		li {
+			&:before {
+				color: $red;
+				content: counter(ordered-list) ".";
+				counter-increment: ordered-list;
+				margin-right: $sp-s;
+			}
+		}
+	}
+	//  unordered list
+	ul li {
+		&:before {
+			content: "";
+			display: block;
+			flex: 0 0 rem(12px);
+			margin-right: rem(12px);
+			margin-top: calc((#{rem(16px)} * 1.5) * 0.5);
+			height: 2px;
+			background-color: $red;
+			transform: translateY(-50%);
+		}
+	}
+	//paragraph
+	p {
+		font-family: "RobotoSlab-Regular";
+		color: $grey;
+		margin: $sp-m 0;
+		font-size: rem(16px);
+		line-height: 1.3;
+	}
+	// paragraph chapo
+	p.chapo {
+		color: $blue;
+		line-height: 1.3;
+		margin: $sp-m 0 $sp-xl 0;
+		@media screen and (min-width: rem(1320px)) {
+			font-size: rem(22px);
+			letter-spacing: rem(0.5px);
+		}
+		@media screen and (max-width: rem(700px)) {
+			font-size: rem(20px);
+			letter-spacing: rem(0.45px);
+		}
+	}
+}

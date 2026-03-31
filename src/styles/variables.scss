@@ -1,0 +1,41 @@
+$footer-bg-color: #04246a;
+
+
+// font rem
+
+$html-font-size: 16px;
+@function stripUnit($value) {
+  @return $value / ($value * 0 + 1);
+}
+@function rem($pxValue) {
+  @return #{stripUnit($pxValue) / stripUnit($html-font-size)}rem;
+}
+
+// colors
+
+$white: #fff;
+$black: #000;
+$blue: #04246a;
+$blueLight: #D9DEEA;
+$blueExtraLight: #F8F9FA;
+$blueLink: #235AF6;
+$grey: #38383C;
+$greyMedium: #6B7790;
+$greyLight:#D9DEEA;
+$greyExtraLight:#F3F5F7;
+$red: #e20101;
+$redDark: #C90202;
+
+// filter colors
+
+$f-blue: invert(11%) sepia(100%) saturate(1797%) hue-rotate(213deg) brightness(98%) contrast(108%);
+$f-white: invert(100%) sepia(11%) saturate(7500%) hue-rotate(193deg) brightness(118%) contrast(110%);
+$f-grey: invert(51%) sepia(12%) saturate(582%) hue-rotate(199deg) brightness(88%) contrast(87%);
+// space
+
+// fixed space variable
+$sp-xs: 6px;
+$sp-s: 12px;
+$sp-m: 24px;
+$sp-l: 48px;
+$sp-xl: 72px;

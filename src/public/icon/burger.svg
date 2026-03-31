@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="none" fill-rule="evenodd">
+    <line x1="1" x2="15" y1="3" y2="3" stroke="#04246A" stroke-width="1.5" transform="matrix(-1 0 0 1 16 0)"/>
+    <line x1="1" x2="15" y1="13" y2="13" stroke="#04246A" stroke-width="1.5" transform="matrix(-1 0 0 1 16 0)"/>
+    <line x1="1" x2="15" y1="8" y2="8" stroke="#04246A" stroke-width="1.5" transform="matrix(-1 0 0 1 16 0)"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+node_modules/*
+.next/*
+.out/*
+.prettierrc.js
+.eslintrc.js
+next.config.js
+images.config.js
+App.js

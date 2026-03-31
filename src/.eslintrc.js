@@ -1,0 +1,103 @@
+module.exports = {
+	root: true,
+	env: {
+		browser: true,
+		es6: true,
+		jest: true,
+	},
+	parser: '@typescript-eslint/parser',
+	parserOptions: {
+		ecmaVersion: 2020,
+		ecmaFeatures: {
+			jsx: true,
+		},
+		sourceType: 'module',
+	},
+	plugins: ['@typescript-eslint', 'react', 'react-hooks'],
+	extends: ['eslint:recommended', 'plugin:react/recommended'],
+	settings: {
+		react: {
+			version: '17.0.1',
+		},
+		'import/resolver': {
+			typescript: {},
+		},
+	},
+	rules: {
+		'linebreak-style': 0,
+		semi: [2, 'always'],
+		'no-multiple-empty-lines': ['error', { max: 2, maxEOF: 1 }],
+		'global-require': 'off',
+		'import/first': ['off'],
+		'import/newline-after-import': ['off'],
+		eqeqeq: ['error', 'always', { null: 'ignore' }],
+		'no-debugger': 'error',
+		'no-console': ['warn', { allow: ['warn', 'error'] }],
+		'no-multi-assign': ['error'],
+		'no-multi-spaces': 'warn',
+		'no-negated-condition': 'off',
+		'no-nested-ternary': 'error',
+		'no-param-reassign': ['off'],
+		'no-useless-constructor': 'error',
+		'no-var': 'error',
+		'no-empty': 'error',
+		'object-curly-newline': ['warn'],
+		'object-curly-spacing': [1, 'always'],
+		'arrow-body-style': ['warn'],
+		'prefer-destructuring': [
+			'off',
+			{
+				array: true,
+				object: true,
+			},
+			{
+				enforceForRenamedProperties: false,
+			},
+		],
+		'no-inline-comments': 'warn',
+		'no-confusing-arrow': ['warn', { allowParens: true }],
+		'max-len': ['warn', { code: 120 }],
+		'arrow-parens': ['warn', 'always'],
+		'no-plusplus': ['off'],
+		'comma-dangle': [
+			'warn',
+			{
+				arrays: 'always-multiline',
+				objects: 'always-multiline',
+				imports: 'always-multiline',
+				exports: 'always-multiline',
+				functions: 'ignore',
+			},
+		],
+		'no-empty-pattern': ['error'],
+		'no-use-before-define': [
+			'error',
+			{ functions: true, classes: true, variables: false },
+		],
+		'no-unused-vars': 'off',
+		'@typescript-eslint/no-unused-vars': [
+			'warn',
+			{
+				vars: 'all',
+				args: 'after-used',
+				ignoreRestSiblings: true,
+			},
+		],
+		'react/jsx-uses-vars': ['error'],
+		'react/prop-types': ['off'],
+		'react/destructuring-assignment': [
+			0,
+			'never',
+			{ ignoreClassFields: true },
+		],
+		'react/jsx-one-expression-per-line': [0, { allow: 'single-child' }],
+		'react/jsx-filename-extension': [
+			1,
+			{ extensions: ['.js', '.jsx', '.ts', '.tsx'] },
+		],
+		'react/jsx-tag-spacing': ['warn'],
+		'react/prefer-stateless-function': ['error'],
+		'react-hooks/rules-of-hooks': 'error',
+		'react-hooks/exhaustive-deps': 'error',
+	},
+};

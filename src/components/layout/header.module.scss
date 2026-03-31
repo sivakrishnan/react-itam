@@ -1,0 +1,189 @@
+@import "../../styles/variables.scss";
+// general style
+.menu-group {
+	max-width: 100%;
+	display: flex;
+	background-color: $blue;
+	color: white;
+	font-family: "RobotoSlab-Regular";
+	font-size: rem(15px);
+	a {
+		font-family: inherit;
+		font-size: inherit;
+		color: inherit;
+		display: flex;
+		align-items: center;
+		line-height: 1;
+		padding: $sp-s $sp-xs;
+		background-color: transparent;
+		transition: background-color 0.2s;
+		&:hover {
+			text-decoration: none;
+			// background-color: rgba($blueLight, .25);
+			background-color: lighten($blue, 37%);
+		}
+		img {
+			margin-left: $sp-xs;
+		}
+	}
+}
+// mobile only menu
+.header-wrapper-mobile {
+	@media screen and(min-width: rem(1050px)) {
+		display: none;
+	}
+	@media screen and(max-width: rem(1050px)) {
+		display: flex;
+		padding: $sp-s;
+		[class*="logo"] {
+			width: rem(212px);
+			max-width: rem(212px);
+			margin-left: $sp-m;
+		}
+		li {
+			display: flex;
+			align-items: center;
+		}
+		button {
+			box-sizing: content-box;
+			padding: $sp-s;
+			width: rem(24px);
+			height: rem(24px);
+			.burger-icon {
+				position: relative;
+				background-color: $blue;
+				width: 100%;
+				height: 2px;
+				display: block;
+				&:before,
+				&:after {
+					content: "";
+					position: absolute;
+					background-color: $blue;
+					display: block;
+					width: rem(24px);
+					height: 2px;
+					right: 0;
+					transition: transform 0.1s ease 0s, width 0.1s ease 0.1s, top 0.1s ease 0.2s;
+				}
+				&:before {
+					top: -8px;
+				}
+				&:after {
+					top: 8px;
+				}
+			}
+			&:hover .burger-icon {
+				border-radius: 2px;
+				&:before,
+				&:after {
+					top: 0;
+					right: 1px;
+					width: rem(6px);
+					border-radius: 2px;
+					transform-origin: center right;
+					transition: transform 0.1s ease 0.2s, width 0.2s ease 0.1s, top 0.1s ease 0s;
+				}
+				&:before {
+					transform: rotate(45deg);
+				}
+				&:after {
+					transform: rotate(-45deg)
+				}
+			}
+		}
+	}
+}
+// header wrapper mobile
+@media screen and(max-width: rem(1050px)) {
+	.header-wrapper {
+		display: flex;
+		flex-direction: column;
+		position: fixed;
+		top: 0;
+		left: rem(-400px);
+		transform: translateX(0);
+		transition: transform 0.25s;
+		width: rem(400px);
+		max-width: 100%;
+		height: 100%;
+		background: #fff;
+		z-index: 5;
+		overflow: hidden;
+		box-shadow: 0 10px 10px 0 rgba(4, 36, 106, 0.2);
+		[class*="navigation"] {
+			order: 2;
+		}
+		[class*="menu-group"] {
+			order: 3;
+		}
+		nav {
+			width: 100%;
+		}
+		.close {
+			padding: $sp-m;
+		}
+		.back {
+			padding: $sp-s $sp-m;
+			border-top: 1px solid $greyLight;
+			border-bottom: 1px solid $greyLight;
+			font-family: "RobotoSlab-Bold";
+			font-size: rem(15px);
+			color: $blue;
+			background-color: $white;
+			display: flex;
+			align-items: center;
+			position: absolute;
+			top: 64px;
+			left: -100%;
+			width: 100%;
+			transition: left 0.25s;
+			&:before {
+				content: url(../../public/icon/arrow-blue.svg);
+				margin-right: $sp-m;
+				transform: rotate(180deg);
+			}
+			&:hover {
+				background-color: $blueExtraLight;
+			}
+		}
+		.menu-group a {
+			padding-left: $sp-m;
+		}
+		// opening submenu level 2
+		// back to main menu button
+		&.sub-lvl-open {
+			.back {
+				left: 0;
+			}
+		}
+		// opening burger menu
+		&.isOpen {
+			transform: translateX(100%);
+		}
+	}
+}
+// header wrapper Desktop
+@media screen and(min-width: rem(1050px)) {
+	.header-wrapper {
+		.close,
+		.back {
+			display: none;
+		}
+		.menu-group {
+			ul {
+				display: flex;
+				li {
+					margin-left: calc(#{$sp-l} - #{$sp-xs});
+				}
+			}
+		}
+	}
+}
+// menu little screen, specific view
+@media screen and(max-width: rem(500px)) {
+	.header-wrapper {
+		width: 100%;
+		left: -100%;
+	}
+}

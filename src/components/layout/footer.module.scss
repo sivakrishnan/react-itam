@@ -1,0 +1,94 @@
+@import "../../styles/variables.scss";
+.footer-wrapper {
+	// general footer style
+	background-color: $blue;
+	color: $white;
+	font-size: rem(15px);
+	padding: var(--rsp-l);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	p {
+		padding: 0 $sp-xs;
+	}
+	small {
+		display: block;
+		text-align: center;
+		margin-top: $sp-xs;
+		color: inherit;
+		font-size: rem(12px);
+	}
+	.logo, picture {
+		width: rem(130px);
+	}
+	a {
+		color: inherit;
+		font-size: inherit;
+		text-decoration: none;
+		&:hover,
+		&:focus {
+			text-decoration: underline;
+		}
+	}
+	// remove outline focus
+	*:focus {
+		outline: none;
+	}
+	// menu informations
+	.menu-infos {
+		display: grid;
+		grid-template-columns: repeat(3, auto);
+		grid-gap: $sp-m $sp-l;
+		color: $white;
+		margin-bottom: $sp-xs;
+		a {
+			display: block;
+			white-space: nowrap;
+			border-radius: 5px;
+			transition: background-color 0.2s, text-decoration 0.2s;
+		}
+	}
+	// menu social
+	.menu-social {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding-top: $sp-xs;
+		margin-bottom: $sp-xs;
+		figure {
+			display: flex;
+			align-items: center;
+		}
+		img {
+			width: rem(24px);
+			transform: scale(1);
+			transition: transform 0.2s;
+			margin-right: $sp-m;
+		}
+		li:not(:last-of-type) {
+			margin-right: $sp-m;
+		}
+		a:hover,
+		a:focus {
+			img {
+				transform: scale(1.1);
+			}
+		}
+	}
+	@media screen and(max-width: rem(1000px)) {
+		.menu-infos {
+			grid-template-columns: repeat(2, auto);
+		}
+	}
+	@media screen and(max-width: rem(800px)) {
+		flex-direction: column;
+		.menu-infos {
+			grid-template-columns: repeat(1, auto);
+			text-align: center;
+			margin: $sp-m auto;
+		}
+		.menu-social li:not(:last-of-type) {
+			margin-right: $sp-l;
+		}
+	}
+}

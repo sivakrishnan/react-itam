@@ -1,0 +1,286 @@
+@import '../../styles/variables.scss';
+.navigation {
+	display: flex;
+	align-items: center;
+	max-width: 100%;
+	color: $blue;
+	font-size: rem(15px);
+	border-bottom: 1px solid $greyLight;
+	// general style
+	a {
+		font-family: inherit;
+		font-size: inherit;
+		color: inherit;
+		&:hover,
+		&:focus {
+			text-decoration: none;
+		}
+	}
+	nav > ul {
+		font-family: 'RobotoSlab-Bold';
+	}
+	// logo desktop
+	[class*='logo'] {
+		flex: 0 0 rem(212px);
+		margin: 0 $sp-xl 0 $sp-l;
+		@media screen and(max-width: rem(1050px)) {
+			display: none;
+		}
+	}
+	// desktop view
+	@media screen and(min-width: rem(1050px)) {
+		// navigation structure
+		// level 1
+		nav > ul {
+			display: flex;
+			font-family: 'RobotoSlab-Bold';
+			// main menu
+			> li {
+				> a {
+					padding: rem(30px) $sp-m;
+					position: relative;
+					display: block;
+					&[class*='isActive'] {
+						color: $red;
+					}
+					&:after {
+						content: '';
+						position: absolute;
+						bottom: 0;
+						background-color: $red;
+						height: 3px;
+						width: 100%;
+						left: 0;
+						transform: scaleX(0);
+						opacity: 0;
+						transition: transform 0.2s, opacity 0.15s 0.1s;
+					}
+					&:hover:after,
+					&:focus:after {
+						transform: scaleX(0.85);
+						opacity: 1;
+					}
+				}
+				// common all sub level
+				ul {
+					position: absolute;
+					&:before {
+						content: '';
+						display: block;
+						width: 100vw;
+						background-color: $white;
+						height: 100%;
+						position: absolute;
+						left: 0;
+						top: 0;
+						z-index: -1;
+					}
+
+					li + li {
+						margin-top: $sp-xs;
+					}
+					li {
+						color: $grey;
+						transition: color 0.25s;
+						a {
+							padding: 3px $sp-m 3px 0;
+							display: block;
+						}
+					}
+				}
+				// level 2 : 1st sub-menu
+				> ul {
+					transform: scaleY(0);
+					transform-origin: center top;
+					//transition: transform 0.2s 0.25s;
+					z-index: 2;
+					left: 0;
+					padding: $sp-l 0 $sp-l 10vw;
+					margin-top: 1px;
+					&:before {
+						box-shadow: 0 10px 10px 0 rgba(4, 36, 106, 0.2);
+					}
+					> li {
+						&:first-child > a {
+							font-family: 'RobotoSlab-Bold';
+						}
+						&[class*='sub-lvl'] > a {
+							// font-family: "RobotoSlab-Regular";
+							display: flex;
+							align-items: center;
+							&:after {
+								content: url(../../public/icon/arrow-grey.svg);
+								margin-left: $sp-s;
+							}
+						}
+						// level 3 2nd
+						> ul {
+							left: 100%;
+							top: 0;
+							width: 100%;
+							padding: $sp-l $sp-l $sp-l $sp-m;
+							z-index: -2;
+
+							&:after {
+								content: '';
+								width: 1px;
+								height: calc(100% - (2 * #{$sp-l}));
+								position: absolute;
+								background-color: $blueLight;
+								top: $sp-l;
+								left: 0;
+							}
+							&:before {
+								transform: scaleY(0);
+								transform-origin: center top;
+								transition: transform 0.1s 0.4s;
+							}
+							> li {
+								opacity: 0;
+								transition: opacity 0.2s;
+							}
+						}
+					}
+				}
+				// hover animation
+				// common all sublevel
+				> ul li a:hover,
+				> ul li a:focus {
+					color: $blue;
+				}
+				// level 2 / 1st sublevel
+				> a:hover + ul,
+				> a:focus + ul,
+				> ul:hover,
+				> ul:focus-within {
+					transform: scaleY(1);
+					transition: transform 0.25s 0.1s;
+				}
+				> ul > li[class*='sub-lvl'] > a:hover:after,
+				> ul > li[class*='sub-lvl'] > a:focus:after {
+					content: url(../../public/icon/arrow-blue.svg);
+				}
+				// level 3
+				[class*='sub-lvl'] a:hover + ul,
+				[class*='sub-lvl'] a:focus + ul,
+				[class*='sub-lvl'] ul:hover,
+				[class*='sub-lvl'] ul:focus-within {
+					z-index: 1;
+					> li {
+						opacity: 1;
+					}
+					&:before {
+						transform: scaleY(1);
+						transition: transform 0.1s;
+						// box-shadow: 5px 10px 10px 0 rgba(4, 36, 106, 0.2);
+						z-index: -1;
+					}
+				}
+			}
+		}
+	}
+	// mobile view
+	@media screen and(max-width: rem(1050px)) {
+		// general style
+		li[class*='sub-lvl'] {
+			cursor: pointer;
+			> a {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				pointer-events: none;
+			}
+		}
+		// level 1
+		nav > ul > li {
+			a {
+				display: block;
+			}
+			> a {
+				padding: $sp-s $sp-m;
+				border-top: 1px solid $greyLight;
+			}
+			&[class*='sub-lvl'] {
+				cursor: pointer;
+				> a:after {
+					content: url(../../public/icon/arrow-blue.svg);
+				}
+			}
+			&:hover {
+				background-color: $blueExtraLight;
+			}
+			// level 2
+			> ul {
+				background-color: $white;
+				padding: $sp-m 0;
+				transform: translateX(0);
+				opacity: 0;
+				transition: transform 0.25s, opacity 0.5s;
+				position: absolute;
+				left: -100%;
+				top: calc(64px + 46px);
+				width: 100%;
+				height: 100%;
+				max-width: 100%;
+				> a {
+					padding: $sp-xs 0;
+				}
+				> li:not([class*='sub-lvl']) {
+					&:first-child > a {
+						font-family: 'RobotoSlab-Bold';
+					}
+				}
+				// common level 2 and 3
+				li a {
+					padding: $sp-xs $sp-m;
+					line-height: 1.6;
+				}
+				// level 3
+				> li[class*='sub-lvl'] {
+					// collapsed sub-level 3
+					> a {
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						// collapse icon
+						&:after {
+							content: url(../../public/icon/expand.svg);
+							line-height: 0;
+							display: block;
+							transform: scaleY(-1);
+							transition: transform 0.4s;
+						}
+					}
+					> ul {
+						background-color: $greyExtraLight;
+						max-height: 0;
+						overflow: hidden;
+						opacity: 0;
+						transition: max-height 0.3s, opacity 0.3s;
+						li:first-child {
+							padding-top: $sp-s;
+						}
+						li:last-child {
+							padding-bottom: $sp-s;
+						}
+					}
+					&[class*='isOpen'] {
+						// collapse icon animation
+						> a:after {
+							transform: scaleY(1);
+						}
+						> ul {
+							//max-height: rem(400px);
+							opacity: 1;
+						}
+					}
+				}
+			}
+			// opening submenu level 2
+			&[class*='isOpen'] > ul {
+				transform: translateX(100%);
+				opacity: 1;
+			}
+		}
+	}
+}
